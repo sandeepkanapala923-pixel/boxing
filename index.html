@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="Offline-first boxing training coach with a 30-day plan, voice commands and progress tracking.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <title>Boxing Coach</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131b;--panel:#191f2b;--panel2:#202838;--line:#303b4d;--text:#f5f7fb;--muted:#aab4c5;--accent:#ff594f;--accent2:#ff9b57;--green:#62d6a5;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% -10%,#34304a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    button,select{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 15px;font-weight:700;color:#fff;background:var(--accent)}button:disabled{opacity:.4;cursor:not-allowed}
+    .wrap{max-width:760px;margin:auto;padding:18px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 20px}.brand{display:flex;gap:11px;align-items:center}.mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,var(--accent),#a92e48);display:grid;place-items:center;font-size:24px}.brand h1{font-size:19px;margin:0}.brand small{color:var(--muted)}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+    .hero{background:linear-gradient(135deg,#252d3d,#191f2b 65%);border:1px solid var(--line);border-radius:24px;padding:21px;position:relative;overflow:hidden}.hero:after{content:"🥊";position:absolute;right:12px;bottom:-22px;font-size:112px;opacity:.12;transform:rotate(-18deg)}.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h2{font-size:27px;line-height:1.12;margin:8px 0}.hero p{color:var(--muted);max-width:440px;margin:0 0 16px}.hero button{position:relative;z-index:1}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px}.stat strong{display:block;font-size:22px}.stat span{color:var(--muted);font-size:12px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 11px}.section-head h3{margin:0;font-size:17px}.section-head small{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;color:var(--text)}.tile b{display:block;margin:7px 0 3px}.tile span{font-size:12px;color:var(--muted)}.tile .emoji{font-size:24px}
+    .tabs{position:sticky;bottom:0;z-index:5;display:flex;gap:5px;background:#111722ed;border:1px solid var(--line);border-radius:17px;padding:6px;margin:22px 0 0;backdrop-filter:blur(12px)}.tabs button{flex:1;background:transparent;color:var(--muted);padding:10px 4px;font-size:11px}.tabs button.active{background:var(--panel2);color:#fff}.tabs button span{display:block;font-size:18px;margin-bottom:2px}
+    .page{display:none}.page.active{display:block}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row.wraprow{flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;flex:1}.field select{width:100%;background:var(--panel2);color:#fff;border:1px solid var(--line);padding:11px;border-radius:11px}
+    .coachbox{background:linear-gradient(145deg,#222b3a,#171d28);border:1px solid var(--line);border-radius:22px;padding:17px;margin-top:12px;text-align:center}.coachbox .big{font-size:38px;font-weight:850;letter-spacing:1px;margin:8px 0}.timer{font-size:48px;font-weight:850;font-variant-numeric:tabular-nums}.coach-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.secondary{background:var(--panel2);border:1px solid var(--line)}.success{color:var(--green)}.progress{height:8px;border-radius:99px;background:#30394a;overflow:hidden;margin:9px 0}.progress i{height:100%;display:block;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0}
+    .day{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.daynum{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--panel2);font-weight:800}.dayinfo{flex:1}.dayinfo b{display:block}.dayinfo small{color:var(--muted)}.done{color:var(--green)}
+    .tech{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.tech:last-child{border:0}.punch-art{width:72px;height:72px;flex:none;background:#252f40;border-radius:14px;display:grid;place-items:center}.punch-art svg{width:64px;height:64px}.tech p{margin:3px 0;color:var(--muted);font-size:12px}.tag{font-size:10px;color:var(--accent2);text-transform:uppercase;letter-spacing:.8px;font-weight:800}
+    .notice{border:1px solid #6b5130;background:#33291e;color:#f6d7a5;padding:12px;border-radius:13px;font-size:12px;margin-top:12px}.smallbtn{padding:8px 11px;font-size:12px}.hidden{display:none!important}.empty{text-align:center;padding:24px;color:var(--muted)}
+    @media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">🥊</div><div><h1>Boxing Coach</h1><small>Train smart. Build skill.</small></div></div>
+    <div class="pill" id="offlineStatus">● Offline-ready</div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="eyebrow">Your 30-day challenge</div>
+        <h2 id="heroTitle">Ready for<br>your first round?</h2>
+        <p id="heroSub">Build your boxing fundamentals with a guided 30-minute daily session.</p>
+        <button onclick="openPage('train')">Start training →</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="statDay">1/30</strong><span>Program day</span></div>
+        <div class="stat"><strong id="statSessions">0</strong><span>Sessions done</span></div>
+        <div class="stat"><strong id="statStreak">0 🔥</strong><span>Day streak</span></div>
+      </div>
+      <div class="section-head"><h3>Quick start</h3><small>Choose your session</small></div>
+      <div class="grid">
+        <button class="tile" onclick="openPage('train')"><div class="emoji">🎧</div><b>Voice coach</b><span>Listen and follow cues</span></button>
+        <button class="tile" onclick="openPage('program')"><div class="emoji">📅</div><b>30-day plan</b><span>See today's lesson</span></button>
+        <button class="tile" onclick="openPage('combo')"><div class="emoji">🎲</div><b>Random combos</b><span>Mix learned punches</span></button>
+        <button class="tile" onclick="openPage('library')"><div class="emoji">🥊</div><b>Technique library</b><span>Learn each punch</span></button>
+      </div>
+      <div class="section-head"><h3>Today's focus</h3><small id="todayFocus">Fundamentals</small></div>
+      <div class="card"><b id="todayName">Stance, guard and basic movement</b><p class="muted" id="todayDesc">Start with balance, a relaxed guard and controlled movement.</p><div class="progress"><i id="homeProgress"></i></div><small class="muted" id="homeProgressText">0 of 30 days completed</small></div>
+      <div class="notice">Train with control. Use hand wraps and gloves if available, keep your wrists straight, and stop if you feel pain or dizziness. Practice punches in the air or on suitable equipment—never hit another person without qualified supervision.</div>
+    </section>
+
+    <section id="train" class="page">
+      <div class="section-head"><h3>Training coach</h3><small id="sessionDay">Day 1 · 30 min</small></div>
+      <div class="card">
+        <div class="row wraprow">
+          <label class="field">Coaching style<select id="style"><option value="continuous">Continuous</option><option value="combo">Combination-by-combination</option></select></label>
+          <label class="field">Speed<select id="speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></label>
+        </div>
+      </div>
+      <div class="coachbox">
+        <div class="eyebrow" id="phaseLabel">WARM-UP · 5 MIN</div>
+        <div class="timer" id="clock">05:00</div>
+        <div class="big" id="cue">GET READY</div>
+        <div class="muted" id="cueDetail">Find your stance. Keep your hands up.</div>
+        <div class="progress"><i id="sessionProgress"></i></div>
+        <div class="muted" id="roundInfo">Session not started · 30 minutes</div>
+        <div class="coach-actions">
+          <button id="startBtn" onclick="startSession()">Start</button>
+          <button class="secondary" id="pauseBtn" onclick="pauseSession()" disabled>Pause</button>
+          <button class="secondary" onclick="nextCue()">Next cue</button>
+          <button class="secondary" onclick="resetSession()">Reset</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="row"><b>Voice control</b><span class="tag" id="voiceStatus">Not listening</span></div>
+        <p class="muted" style="font-size:12px">Say: “Jab”, “Cross”, “Jab-Cross”, “Pause” or “Resume”.</p>
+        <div class="row wraprow"><button class="smallbtn" onclick="startVoice()">🎙 Enable voice commands</button><button class="secondary smallbtn" onclick="stopVoice()">Stop listening</button></div>
+        <div class="notice">Voice recognition availability depends on your Android browser and connection. The training plan, timer, illustrations and saved progress work offline. You can also tap “Next cue” without voice.</div>
+      </div>
+    </section>
+
+    <section id="program" class="page">
+      <div class="section-head"><h3>30-day progression</h3><small>30 minutes each day</small></div>
+      <div class="card"><div class="row"><b id="programCount">0 / 30 completed</b><span class="success" id="programPercent">0%</span></div><div class="progress"><i id="programBar"></i></div><p class="muted" style="font-size:12px">Move at your own pace. Complete a day before progressing to the next lesson.</p></div>
+      <div class="card" id="dayList" style="margin-top:12px"></div>
+    </section>
+
+    <section id="combo" class="page">
+      <div class="section-head"><h3>Random combinations</h3><small>Learned techniques only</small></div>
+      <div class="card">
+        <p class="muted">Choose the number of punches. The generator only uses techniques introduced by your current program day.</p>
+        <div class="row"><label class="field">Combination length<select id="comboLength"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><label class="field">Target area<select id="targetArea"><option value="any">Head + body</option><option value="head">Head only</option><option value="body">Body only</option></select></label></div>
+        <div class="coachbox"><div class="eyebrow">YOUR COMBINATION</div><div class="big" id="comboOutput">JAB – CROSS</div><div class="muted" id="comboHint">Press generate to create a fresh sequence.</div><div class="coach-actions"><button onclick="generateCombo()">Generate combination</button><button class="secondary" onclick="speakCombo()">🔊 Speak</button></div></div>
+      </div>
+    </section>
+
+    <section id="library" class="page">
+      <div class="section-head"><h3>Technique library</h3><small>Static visual guides</small></div>
+      <div class="card" id="techList"></div>
+      <div class="notice">Keep the wrist aligned with the forearm, rotate your hips and shoulders naturally, and return each hand to guard. Learn slowly before adding speed or power.</div>
+    </section>
+
+    <section id="progress" class="page">
+      <div class="section-head"><h3>Your progress</h3><small>Saved on this phone</small></div>
+      <div class="stats"><div class="stat"><strong id="pSessions">0</strong><span>Sessions</span></div><div class="stat"><strong id="pDays">0</strong><span>Days completed</span></div><div class="stat"><strong id="pMinutes">0</strong><span>Minutes trained</span></div></div>
+      <div class="card"><b>Program completion</b><div class="progress"><i id="progressBar"></i></div><p class="muted" id="progressText">Complete your first session to begin tracking.</p><button class="secondary smallbtn" onclick="exportProgress()">Export progress backup</button> <button class="secondary smallbtn" onclick="resetProgress()">Reset progress</button></div>
+      <p class="muted" style="font-size:12px;margin:14px 2px">Your progress is stored locally in this browser on this phone. Clearing browser data may erase it, so export a backup occasionally.</p>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button class="active" data-page="home" onclick="openPage('home')"><span>⌂</span>Home</button>
+    <button data-page="train" onclick="openPage('train')"><span>🎧</span>Coach</button>
+    <button data-page="program" onclick="openPage('program')"><span>▦</span>Plan</button>
+    <button data-page="combo" onclick="openPage('combo')"><span>🎲</span>Combos</button>
+    <button data-page="progress" onclick="openPage('progress')"><span>◷</span>Progress</button>
+  </nav>
+</div>
+<script>
+const plan = [
+["Stance, guard and movement","Learn a balanced stance, high guard and small steps.","Fundamentals"],
+["Jab basics","Practice a straight lead-hand jab and quick return to guard.","Jab"],
+["Cross basics","Learn hip rotation and a straight rear-hand cross.","Cross"],
+["Jab–cross","Join the jab and cross with balance and control.","1–2"],
+["Footwork and defence","Step forward, back and sideways while maintaining guard.","Footwork"],
+["Review and light practice","Review stance, jab and cross at a comfortable pace.","Review"],
+["Jab accuracy","Build a repeatable jab with relaxed shoulders.","Jab"],
+["Cross accuracy","Practice cross mechanics without over-rotating.","Cross"],
+["Lead hook introduction","Learn a compact lead hook with controlled rotation.","Hook"],
+["Rear hook introduction","Practice the rear hook slowly and return to guard.","Hook"],
+["Jab–cross–hook","Connect three punches smoothly.","3-punch combo"],
+["Body jab and body cross","Change level with your knees, not by folding your back.","Body shots"],
+["Technique review","Review straight punches and hooks with good form.","Review"],
+["Uppercut introduction","Learn a short, controlled lead uppercut.","Uppercut"],
+["Rear uppercut","Practice a compact rear uppercut.","Uppercut"],
+["Head-to-body transitions","Alternate target levels while keeping your guard.","Target changes"],
+["Body-to-head transitions","Return to head-level punches after body shots.","Target changes"],
+["Defence and reset","Practice guard recovery, distance and calm breathing.","Defence"],
+["Four-punch combinations","Build simple four-punch sequences from learned skills.","Combinations"],
+["Movement with punches","Add light steps before and after simple combinations.","Footwork"],
+["Speed control","Practice the same combination slowly, then at a steady pace.","Speed"],
+["Accuracy rounds","Focus on clean technique rather than power.","Accuracy"],
+["Random combinations I","Use learned punches in short random sequences.","Random"],
+["Random combinations II","Mix head and body targets with control.","Random"],
+["Endurance technique","Maintain relaxed form during longer practice intervals.","Endurance"],
+["Defence into counter","Reset your guard, then respond with a simple learned punch.","Countering"],
+["Combination flow","Link familiar combinations without rushing.","Flow"],
+["Personal weak-point review","Repeat the techniques that need the most practice.","Review"],
+["Full-skill practice","Combine stance, footwork, defence and learned punches.","Integration"],
+["30-day skills check","Review your fundamentals and celebrate consistent practice.","Assessment"]
+];
+const techniques = [
+{id:"Jab",area:"Head",level:2,desc:"Straight punch with the lead hand. Snap it out and return to guard.",kind:"straight",hand:"LEAD"},
+{id:"Cross",area:"Head",level:3,desc:"Straight rear-hand punch powered by a controlled hip and shoulder turn.",kind:"straight",hand:"REAR"},
+{id:"Lead hook",area:"Head",level:9,desc:"Compact horizontal hook with the lead hand. Pivot gently and keep the wrist aligned.",kind:"hook",hand:"LEAD"},
+{id:"Rear hook",area:"Head",level:10,desc:"Controlled hook with the rear hand, using the hips without swinging wide.",kind:"hook",hand:"REAR"},
+{id:"Body jab",area:"Body",level:12,desc:"A straight lead-hand punch to body height. Bend your knees and keep your back controlled.",kind:"straight",hand:"LEAD"},
+{id:"Body cross",area:"Body",level:12,desc:"A straight rear-hand body punch with a small level change and stable balance.",kind:"straight",hand:"REAR"},
+{id:"Lead uppercut",area:"Head",level:14,desc:"A short upward punch from the lead hand. Avoid dropping the hand or winding up.",kind:"upper",hand:"LEAD"},
+{id:"Rear uppercut",area:"Head",level:15,desc:"A compact rear-hand uppercut driven by a small coordinated leg and hip action.",kind:"upper",hand:"REAR"}
+];
+let state = JSON.parse(localStorage.getItem("boxingCoachState")||'{"completed":[],"sessions":0,"minutes":0,"streak":0,"lastDate":"","bestDay":0}');
+let currentDay = Math.min(30, Math.max(1, state.bestDay+1));
+let session = {running:false,remaining:1800,elapsed:0,phase:0,interval:null,cueIndex:0};
+let voiceRec=null, lastCombo=[];
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("boxingCoachState",JSON.stringify(state));renderAll()}
+function openPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="program")renderPlan();if(id==="library")renderTech();if(id==="progress")renderProgress();window.scrollTo({top:0,behavior:"smooth"})}
+function learned(){return techniques.filter(t=>currentDay>=t.level)}
+function renderAll(){let done=state.completed.length;$("statDay").textContent=Math.min(30,state.bestDay+1)+"/30";$("statSessions").textContent=state.sessions;$("statStreak").textContent=state.streak+" 🔥";$("todayName").textContent=plan[Math.min(29,currentDay-1)][0];$("todayDesc").textContent=plan[Math.min(29,currentDay-1)][1];$("todayFocus").textContent=plan[Math.min(29,currentDay-1)][2];$("homeProgress").style.width=(done/30*100)+"%";$("homeProgressText").textContent=done+" of 30 days completed";$("heroTitle").innerHTML=done>=30?"30 days.<br>Well trained.":"Ready for<br>your next round?";$("heroSub").textContent=done>=30?"Your 30-day foundation is complete. Keep practicing with good form.":"Build your boxing fundamentals with a guided 30-minute daily session.";renderPlan();renderProgress()}
+function renderPlan(){let done=state.completed.length;$("programCount").textContent=done+" / 30 completed";$("programPercent").textContent=Math.round(done/30*100)+"%";$("programBar").style.width=(done/30*100)+"%";$("dayList").innerHTML=plan.map((p,i)=>`<div class="day"><div class="daynum">${state.completed.includes(i+1)?"✓":i+1}</div><div class="dayinfo"><b>${p[0]}</b><small>${p[2]} · 30 minutes</small></div>${state.completed.includes(i+1)?'<span class="done">Done</span>':`<button class="smallbtn secondary" onclick="selectDay(${i+1})">${i+1<=state.bestDay+1?"Train":"View"}</button>`}</div>`).join("")}
+function selectDay(n){if(n>state.bestDay+1){alert("Complete the previous day first to follow the beginner-to-advanced progression.");return}currentDay=n;$("sessionDay").textContent="Day "+n+" · 30 min";openPage("train")}
+function renderProgress(){let d=state.completed.length;$("pSessions").textContent=state.sessions;$("pDays").textContent=d;$("pMinutes").textContent=state.minutes;$("progressBar").style.width=(d/30*100)+"%";$("progressText").textContent=d+" of 30 program days completed · "+Math.round(d/30*100)+"%"}
+function renderTech(){let avail=learned();$("techList").innerHTML=avail.map(t=>`<div class="tech"><div class="punch-art">${art(t.kind,t.hand)}</div><div><span class="tag">${t.area} · Day ${t.level}+</span><b>${t.id}</b><p>${t.desc}</p><button class="secondary smallbtn" style="margin-top:5px" onclick="youtubeDemo('${t.id.replace("'","")}')">▶ YouTube demo</button></div></div>`).join("")}
+function art(kind,hand){let x=kind==="straight"?"M15 44 L42 31 L53 36 L43 47 L22 54":kind==="hook"?"M13 48 Q24 20 46 27 L55 39 L43 45 Q28 34 20 57":"M18 55 L29 36 L32 16 L43 16 L42 37 L53 49";return `<svg viewBox="0 0 70 70" fill="none" aria-label="${kind} punch illustration"><path d="M13 59 Q17 40 25 32 L30 13 Q34 8 39 13 L40 28 Q48 21 55 28 L61 36 Q62 42 55 46 L39 55 L34 64" stroke="#ff9b57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="${x}" stroke="#f5f7fb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 63 L60 63" stroke="#738096" stroke-width="2"/></svg>`}
+const cues=[["WARM-UP","March lightly. Roll your shoulders and loosen your arms.","5 min"],["STANCE & FOOTWORK","Hands up, chin tucked. Take small balanced steps.","5 min"],["SKILL PRACTICE","Practice today's punch technique slowly and return to guard.","10 min"],["COMBINATIONS","Join the punches you have learned. Stay balanced.","7 min"],["COOL-DOWN","Slow your breathing. Relax your shoulders and stretch gently.","3 min"]];
+const sequences=[["JAB","CROSS"],["JAB","CROSS","LEAD HOOK"],["JAB","BODY CROSS"],["LEAD HOOK","CROSS"],["JAB","CROSS","REAR HOOK"],["BODY JAB","CROSS"]];
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function updateClock(){let elapsed=1800-session.remaining;let bounds=[300,600,1200,1620,1800],idx=bounds.findIndex(x=>elapsed<x);if(idx<0)idx=4;session.phase=idx;$("phaseLabel").textContent=cues[idx][0]+" · "+cues[idx][2];$("clock").textContent=formatTime(session.remaining);$("sessionProgress").style.width=(elapsed/1800*100)+"%";$("roundInfo").textContent=session.running?"Session in progress":session.remaining===1800?"Session not started · 30 minutes":session.remaining===0?"Session complete":"Paused · "+Math.floor(elapsed/60)+" minutes completed"}
+function say(text){if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=$("speed").value==="slow"?.78:$("speed").value==="fast"?1.25:1;window.speechSynthesis.speak(u)}
+function startSession(){if(session.remaining===0)resetSession();if(session.running)return;session.running=true;$("startBtn").disabled=true;$("pauseBtn").disabled=false;let speed=$("speed").value;let cueEvery=speed==="fast"?2:speed==="slow"?5:3;session.interval=setInterval(()=>{session.remaining--;session.elapsed++;if(session.elapsed%cueEvery===0)nextCue();updateClock();if(session.remaining<=0)finishSession()},1000);say("Training session started. "+cues[0][1]);updateClock()}
+function pauseSession(){if(!session.running){if(session.remaining<1800)startSession();return}session.running=false;clearInterval(session.interval);$("startBtn").disabled=false;$("pauseBtn").textContent="Resume";say("Pause");updateClock()}
+function resetSession(){clearInterval(session.interval);session={running:false,remaining:1800,elapsed:0,phase:0,cueIndex:0,interval:null};$("startBtn").disabled=false;$("pauseBtn").disabled=true;$("pauseBtn").textContent="Pause";$("cue").textContent="GET READY";$("cueDetail").textContent="Find your stance. Keep your hands up.";updateClock()}
+function nextCue(){if(!session.running&&session.remaining===1800){$("cue").textContent="STANCE";$("cueDetail").textContent="Hands up, chin tucked. Stay balanced.";return}let pool=learned();let t=pool[Math.floor(Math.random()*pool.length)]||techniques[0];let words=$("style").value==="continuous"?[t.id.toUpperCase(), "MOVE", "GUARD UP", "BREATHE"]:sequences[Math.floor(Math.random()*sequences.length)];if($("style").value==="combo")words=words.filter(w=>pool.some(t=>t.id.toUpperCase()===w)||w==="JAB"||w==="CROSS");let cue=words[Math.floor(Math.random()*words.length)];$("cue").textContent=cue;$("cueDetail").textContent=cues[session.phase][1];say(cue)}
+function finishSession(){clearInterval(session.interval);session.running=false;session.remaining=0;$("cue").textContent="SESSION COMPLETE";$("cueDetail").textContent="Good work. Cool down and record your day."; $("startBtn").disabled=false;$("pauseBtn").disabled=true;$("pauseBtn").textContent="Pause";if(!state.completed.includes(currentDay)){state.completed.push(currentDay);state.bestDay=Math.max(state.bestDay,currentDay)}state.sessions++;state.minutes+=30;let today=new Date().toDateString();if(state.lastDate!==today){state.streak=state.lastDate?state.streak+1:1;state.lastDate=today}save();say("Session complete. Great work.");updateClock()}
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("voiceStatus").textContent="Not supported";alert("Voice recognition is not available in this browser. Try Chrome on Android. You can still use the on-screen controls.");return}if(voiceRec){voiceRec.stop()}voiceRec=new SR();voiceRec.continuous=true;voiceRec.interimResults=false;voiceRec.lang="en-US";voiceRec.onresult=e=>{let txt=e.results[e.results.length-1][0].transcript.toLowerCase();if(txt.includes("pause")){pauseSession();return}if(txt.includes("resume")){startSession();return}let match=txt.includes("jab cross")||txt.includes("jab-cross")?"JAB – CROSS":txt.includes("jab")&&txt.includes("cross")?"JAB – CROSS":txt.includes("jab")?"JAB":txt.includes("cross")?"CROSS":null;if(match){$("cue").textContent=match;$("cueDetail").textContent="Voice command detected";say(match)}};voiceRec.onerror=()=>{$("voiceStatus").textContent="Check microphone"};voiceRec.onend=()=>{if($("voiceStatus").textContent==="Listening")try{voiceRec.start()}catch(e){}};try{voiceRec.start();$("voiceStatus").textContent="Listening"}catch(e){$("voiceStatus").textContent="Unavailable"}}
+function stopVoice(){if(voiceRec)voiceRec.stop();$("voiceStatus").textContent="Not listening"}
+function generateCombo(){let area=$("targetArea").value;let list=learned().filter(t=>area==="any"||t.area.toLowerCase()===area);if(!list.length){$("comboOutput").textContent="NO TECHNIQUES YET";$("comboHint").textContent="Choose Head + body or progress further in the plan.";return}let n=Number($("comboLength").value);let arr=[];for(let i=0;i<n;i++){let t=list[Math.floor(Math.random()*list.length)];arr.push(t.id.toUpperCase())}lastCombo=arr;$("comboOutput").textContent=arr.join(" – ");$("comboHint").textContent="Stay relaxed, keep your guard up and focus on clean technique."}
+function speakCombo(){if(lastCombo.length)say(lastCombo.join(", "))}
+function youtubeDemo(name){location.href="https://www.youtube.com/results?search_query="+encodeURIComponent("boxing "+name+" technique beginner demonstration")}
+function exportProgress(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="boxing-coach-progress.json";a.click();URL.revokeObjectURL(a.href)}
+function resetProgress(){if(confirm("Reset all locally saved boxing progress? This cannot be undone.")){state={completed:[],sessions:0,minutes:0,streak:0,lastDate:"",bestDay:0};currentDay=1;save()}}
+if("serviceWorker"in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+window.addEventListener("online",()=>{$("offlineStatus").textContent="● Online"});window.addEventListener("offline",()=>{$("offlineStatus").textContent="● Offline"});
+renderAll();renderTech();updateClock();
+</script>
+</body>
+</html>
